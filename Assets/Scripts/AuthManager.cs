@@ -1,7 +1,9 @@
 ﻿using Cysharp.Threading.Tasks;
 using Firebase.Auth;
+using Firebase.Extensions;
 using Unity.VisualScripting;
 using UnityEngine;
+using Google;
 
 //로그인 
 public class AuthManager : MonoBehaviour
@@ -162,6 +164,14 @@ public class AuthManager : MonoBehaviour
             Debug.Log("[Auth] 로그아웃");
         }
     }
+
+    //public async UniTask<(bool success , string error)> SignWithGoogleAsync()
+    //{
+    //    try
+    //    {
+    //        GoogleAuthProvider.
+    //    }
+    //}
 
     //컴퓨터 언어 오류는 인간이 읽기 힘들기에 사용자가 읽기 편하도록 만들 함수
     private string ParseFirebaseError(string error)

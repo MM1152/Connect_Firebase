@@ -19,12 +19,17 @@ public class MovingCircle : MonoBehaviour
     private int currentScore;
 
     public GameObject startUI;
+    public ScoreWindow scoreWindow;
     public Button startButton;
+    public Button showScoreWindow;
 
     public GameObject endUI;
     public Button endButton;
     public TextMeshProUGUI finalScoreText;
 
+    [Header("LeaderBoard")]
+    public Button leaderBoardButton;
+    public LeaderBoardWindow leaderboardWindow;
     private void Awake()
     {
         circleRect = Circle.GetComponent<RectTransform>();
@@ -35,15 +40,38 @@ public class MovingCircle : MonoBehaviour
             startUI.SetActive(false);
             UpdateMove().Forget();
         });
+        showScoreWindow.onClick.AddListener(() =>
+        {
+            scoreWindow.Open().Forget();
+        });
         endButton.onClick.AddListener(() =>
         {
             endUI.SetActive(false);
-            UpdateMove().Forget();
             timer = 10;
+            UpdateScore().Forget();
             currentScore = 0;
             scoreText.text = "점수 : " + currentScore.ToString();
             timerText.text = "시간 : " + timer.ToString();
+            startUI.SetActive(true);
         });
+        leaderBoardButton.onClick.AddListener(() =>
+        {
+            leaderboardWindow.Open();
+        });
+    }
+
+    private async UniTaskVoid UpdateScore()
+    {
+        var args = await ScoreManager.Instance.SaveScoreAsync(currentScore);
+
+        if(args.success)
+        {
+            Debug.Log($"점수 저장 성공");
+        }
+        else
+        {
+            Debug.LogError($"점수 저장 실패: {args.error}");
+        }
     }
 
     private void OnDisable()

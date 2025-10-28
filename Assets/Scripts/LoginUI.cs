@@ -32,7 +32,6 @@ public class LoginUI : MonoBehaviour
         signupButton.onClick.AddListener(() => OnSignupClicked().Forget());
         anonymousButton.onClick.AddListener(() => OnAnonymousClicked().Forget());
         profileButton.onClick.AddListener(() => OnProfileButtonClicked().Forget());
-
         SetButtonsInteractable(true);
 
         UpdateUI().Forget();

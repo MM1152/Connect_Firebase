@@ -1,7 +1,9 @@
 ﻿using Cysharp.Threading.Tasks;
 using Firebase.Database;
+using System.Diagnostics.Tracing;
 using UnityEditor.Analytics;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class ProfileManager : MonoBehaviour
 {
@@ -14,7 +16,7 @@ public class ProfileManager : MonoBehaviour
     private UserProfile cachedProfile; //메모리에 올라갈 프로파일
 
     public UserProfile CachedProfile => cachedProfile;
-
+    public UnityEvent<string> ChangeNickname;
     private void Awake()
     {
         {
@@ -61,6 +63,7 @@ public class ProfileManager : MonoBehaviour
             cachedProfile = profile;
 
             Debug.Log($"[Profile] 프로필 저장 성공 {nickname}");
+            ChangeNickname?.Invoke(nickname);  
             return (true, null);
         }
         catch (System.Exception ex)
@@ -119,7 +122,7 @@ public class ProfileManager : MonoBehaviour
             await usersRef.Child(userId).Child("nickname").SetValueAsync(newNickname).AsUniTask();
 
             cachedProfile.nickname = newNickname;
-
+            ChangeNickname?.Invoke(newNickname);
             Debug.Log($"[Profile] 닉네임 변경 성공 {cachedProfile.nickname}");
             return (true, null);
         }
